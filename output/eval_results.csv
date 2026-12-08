@@ -1,0 +1,5 @@
+num_particles,process_noise,meas_noise,dist_threshold,max_strikes,frames,fps,ms_per_frame,mean_center_dist_px,mean_iou,id_switches,unique_track_ids
+100,5.0,15.0,85.0,10,795,2.63,380.45,,,0,32
+200,5.0,15.0,85.0,10,795,1.7,586.55,,,0,31
+500,5.0,15.0,85.0,10,795,1.31,762.26,,,0,32
+200,10.0,20.0,100.0,10,795,1.32,755.75,,,0,30
