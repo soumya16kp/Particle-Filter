@@ -17,14 +17,16 @@ def get_dt(cap):
 
 
 def main():
+    weights_path = getattr(config, "WEIGHTS_PATH", "yolov3u.pt")
+    if str(weights_path).endswith(".weights"):
+        weights_path = "yolov3u.pt"
+
     detector = YOLOv3Detector(
-        cfg_path=config.CFG_PATH,
-        weights_path=config.WEIGHTS_PATH,
-        names_path=config.NAMES_PATH,
+        weights_path=weights_path,
         conf_thresh=config.CONF_THRESH,
         nms_thresh=config.NMS_THRESH,
-        input_size=config.INPUT_SIZE,
         target_classes=config.TARGET_CLASSES,
+        device=0,
     )
 
     tracker = MultiObjectTracker(

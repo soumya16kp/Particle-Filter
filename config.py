@@ -4,10 +4,11 @@
 CFG_PATH = "Models/yolov3.cfg"
 WEIGHTS_PATH = "Models/yolov3.weights"
 NAMES_PATH = "Models/coco.names"
-VIDEO_SOURCE = "data/vtest.avi"
-GT_PATH = "data/gt.txt"  # Optional MOT-format ground truth: frame,id,x,y,w,h,...
-OUTPUT_VIDEO_PATH = "output/tracked_output.mp4"
-METRICS_LOG_PATH = "output/eval_results.csv"
+VIDEO_SOURCE = "data/train16.mp4"
+GT_PATH = "gt/gt16.txt"  # Optional MOT-format ground truth: frame,id,x,y,w,h,...
+OUTPUT_VIDEO_PATH = "output/result10.mp4"
+METRICS_LOG_PATH = "output/result16.csv"
+COMPARISON_CHART_PATH = "output/result4_comparison.png"
 
 # Component 1: YOLOv3 detector settings (Slide 5 & 16)
 CONF_THRESH = 0.5
@@ -16,6 +17,8 @@ INPUT_SIZE = (416, 416)
 TARGET_CLASSES = {0, 2, 3, 5, 7}  # COCO IDs: person, car, motorbike, bus, truck
 
 # Component 2: Particle filter settings (Slides 6, 11, 12, 13, 16)
+TRACKER_MODE = "paper_upgraded"  # "baseline" or "paper_upgraded" (3D-HRI + Texture + Choquet + Top-Cluster)
+COMPARE_MODES = ["baseline", "paper_upgraded"]  # Modes to benchmark side-by-side in comparison runs
 NUM_PARTICLES = 200      # N: trade-off between accuracy and speed
 PROCESS_NOISE = 5.0      # Std dev for constant-velocity process noise eps_t
 MEAS_NOISE = 15.0        # sigma: measurement noise std dev in pixels (R = sigma^2)
@@ -32,3 +35,4 @@ SAVE_VIDEO = True
 SHOW_WINDOW = True
 SHOW_PARTICLES = True
 TRAIL_LENGTH = 30
+MAX_FRAMES = 600
